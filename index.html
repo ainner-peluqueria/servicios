@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ainner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS: Diseñando el aspecto visual */
+        :root {
+            --primary-color: #d4a373; /* Tono dorado/arena elegante */
+            --bg-color: #faf7f2; /* Fondo cálido muy suave */
+            --text-color: #333333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Cabecera y Navegación */
+        header {
+            background-color: var(--white);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Sección Principal (Hero) */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(250, 247, 242, 0.9), rgba(250, 247, 242, 0.9)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: #555;
+        }
+
+        /* Filtros de JavaScript */
+        .filters {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .filter-btn {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Cuadrícula de Servicios */
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .btn-reservar {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn-reservar:hover {
+            background-color: #b88a5b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AINNER</div>
+    </header>
+
+    <section class="hero">
+        <h1>Belleza y Bienestar</h1>
+        <p>Descubre nuestros tratamientos exclusivos de peluquería y estética avanzada diseñados para cuidar de ti y resaltar tu belleza natural.</p>
+        <a href="#servicios" class="btn-reservar">Ver Servicios</a>
+    </section>
+
+    <section id="servicios">
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterServices('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterServices('facial')">Facial</button>
+            <button class="filter-btn" onclick="filterServices('corporal')">Corporal</button>
+            <button class="filter-btn" onclick="filterServices('depilacion')">Depilación</button>
+            <button class="filter-btn" onclick="filterServices('peluqueria')">Peluquería</button>
+        </div>
+
+        <div class="services-container">
+            
+            <div class="service-card facial">
+                <h3>Luz LED</h3>
+                <p>Terapia no invasiva que estimula la producción de colágeno y rejuvenece el rostro.</p>
+            </div>
+            <div class="service-card facial">
+                <h3>Tratamiento Oxigenante</h3>
+                <p>Revitaliza tu piel aportando luminosidad y frescura profunda.</p>
+            </div>
+            <div class="service-card facial">
+                <h3>Limpieza de Cutis</h3>
+                <p>Higiene facial profunda para eliminar impurezas y mantener la piel sana.</p>
+            </div>
+            <div class="service-card facial">
+                <h3>Tratamiento Antimanchas</h3>
+                <p>Unifica el tono de tu piel y reduce la hiperpigmentación de forma efectiva.</p>
+            </div>
+            <div class="service-card facial">
+                <h3>Tratamiento Antiacné</h3>
+                <p>Regula el sebo y calma las inflamaciones para una piel más lisa y limpia.</p>
+            </div>
+            <div class="service-card facial">
+                <h3>Vitamina C</h3>
+                <p>Tratamiento antioxidante que aporta un extra de luz y energía a tu rostro.</p>
+            </div>
+            <div class="service-card facial">
+                <h3>Dermapen (Sosmas)</h3>
+                <p>Microneedling para mejorar la textura, cicatrices y líneas de expresión.</p>
+            </div>
+            <div class="service-card facial">
+                <h3>Skinfit Workout</h3>
+                <p>Un entrenamiento intensivo para la musculatura de tu rostro, aportando firmeza.</p>
+            </div>
+
+            <div class="service-card corporal">
+                <h3>Indiba</h3>
+                <p>Radiofrecuencia regenerativa para reafirmar y remodelar tanto a nivel facial como corporal.</p>
+            </div>
+            <div class="service-card corporal">
+                <h3>Drenaje Linfático</h3>
+                <p>Masaje suave que favorece la circulación y ayuda a eliminar la retención de líquidos.</p>
+            </div>
+            <div class="service-card corporal">
+                <h3>Anticelulíticos</h3>
+                <p>Tratamientos localizados para alisar la piel y reducir el aspecto de la celulitis.</p>
+            </div>
+            <div class="service-card corporal">
+                <h3>Fat Burner</h3>
+                <p>Protocolo intensivo diseñado para ayudar en la reducción de grasa localizada.</p>
+            </div>
+            <div class="service-card corporal">
+                <h3>Exfoliante Corporal y Espalda</h3>
+                <p>Eliminación de células muertas para una piel extremadamente suave y renovada.</p>
+            </div>
+
+            <div class="service-card depilacion">
+                <h3>Depilación Láser</h3>
+                <p>Eliminación del vello de forma definitiva, segura y eficaz.</p>
+            </div>
+            <div class="service-card depilacion">
+                <h3>Depilación a Cera</h3>
+                <p>Método tradicional para una piel suave y sin vello durante semanas.</p>
+            </div>
+
+            <div class="service-card peluqueria">
+                <h3>Peluquería Profesional</h3>
+                <p>Cortes, coloración, peinados y tratamientos capilares (Pregúntanos por nuestro menú de salón).</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <h2>AINNER</h2>
+        <p>Visítanos y déjate mimar. Contacta con nosotros para reservar tu cita.</p>
+        <br>
+        <p>© 2026 AINNER - Peluquería y Estética. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function filterServices(category) {
+            // Obtener todas las tarjetas y los botones
+            const cards = document.querySelectorAll('.service-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Actualizar la clase activa en los botones
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Mostrar/ocultar tarjetas según la categoría
+            cards.forEach(card => {
+                if (category === 'todos') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.classList.contains(category)) {
+                   card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
